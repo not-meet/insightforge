@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Insight Forge Design System - Professional Analytics Dashboard
+   Deep slate/navy theme with cyan accents for data visualization */
+
+@layer base {
+  :root {
+    /* Core backgrounds - slate/blue undertones */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    /* Cards with subtle lift */
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+
+    /* Popover surfaces */
+    --popover: 222 47% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Vibrant cyan for actions */
+    --primary: 187 92% 52%;
+    --primary-foreground: 222 47% 11%;
+
+    /* Secondary - Muted slate */
+    --secondary: 217 33% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted elements */
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent - Electric blue-cyan */
+    --accent: 199 89% 48%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Destructive - Warm coral */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders and inputs */
+    --border: 217 33% 22%;
+    --input: 217 33% 20%;
+    --ring: 187 92% 52%;
+
+    --radius: 0.75rem;
+
+    /* Chart colors - Harmonious data palette */
+    --chart-cyan: 187 92% 52%;
+    --chart-blue: 210 100% 60%;
+    --chart-purple: 258 90% 66%;
+    --chart-pink: 340 82% 60%;
+    --chart-orange: 24 95% 60%;
+    --chart-green: 142 76% 50%;
+
+    /* Success, warning, info states */
+    --success: 142 76% 50%;
+    --success-foreground: 142 76% 15%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 15%;
+    --info: 199 89% 48%;
+    --info-foreground: 199 89% 15%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(187, 92%, 52%) 0%, hsl(210, 100%, 60%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(258, 90%, 66%) 0%, hsl(340, 82%, 60%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(222, 47%, 16%) 0%, hsl(222, 47%, 12%) 100%);
+    --gradient-glow: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(187 92% 52% / 0.15), transparent);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+    --shadow-glow: 0 0 20px hsl(187 92% 52% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 9%;
+    --sidebar-foreground: 210 40% 85%;
+    --sidebar-primary: 187 92% 52%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-ring: 187 92% 52%;
+  }
+
+  /* Light mode override - keeping dark as default for analytics dashboard */
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 187 92% 42%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 92%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 217 33% 96%;
+    --muted-foreground: 215 20% 45%;
+    --accent: 199 89% 40%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 88%;
+    --input: 217 33% 88%;
+    --ring: 187 92% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+  }
+
+  /* Animated gradient background */
+  .animated-gradient {
+    background: linear-gradient(
+      -45deg,
+      hsl(222 47% 11%),
+      hsl(222 47% 14%),
+      hsl(217 33% 17%),
+      hsl(222 47% 11%)
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Pulse animation for loading states */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(187 92% 52% / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(187 92% 52% / 0.6);
+    }
+  }
+
+  /* Data visualization styles */
+  .chart-container {
+    @apply rounded-lg bg-card p-4;
+    background: var(--gradient-card);
+  }
+
+  /* Metric card styles */
+  .metric-value {
+    @apply text-3xl font-bold tracking-tight;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Performance badge styles */
+  .badge-high {
+    @apply bg-success/20 text-success border-success/30;
+  }
+
+  .badge-medium {
+    @apply bg-warning/20 text-warning border-warning/30;
+  }
+
+  .badge-low {
+    @apply bg-destructive/20 text-destructive border-destructive/30;
+  }
+}
+
+@layer utilities {
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide up animation */
+  .slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stagger children animation */
+  .stagger-children > * {
+    animation: fadeIn 0.5s ease-out backwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+}
